@@ -1,0 +1,14 @@
+node_modules/
+out/
+chunks/
+concat.txt
+.ci-chrome/
+*.log
+.DS_Store
+# Decoded binaries are build products of scripts/decode-assets.sh; the repo
+# carries only their *.b64 text form (see ci-assets.sha256).
+public/**/*.mp3
+public/**/*.wav
+public/**/*.ttf
+public/**/*.glb
+public/**/*.png
