@@ -216,9 +216,11 @@ jobs:
             $SCALE_FLAG \
             --browser-executable="$GITHUB_WORKSPACE/.ci-chrome/chrome-headless-shell-linux64/chrome-headless-shell"
           # Frame-count proof for this chunk before it leaves the runner.
+          # tr strips the trailing comma ffprobe's csv writer appends
+          # ("198," != "198" failed run #33's check after a full render).
           got=$(ffprobe -v error -select_streams v:0 -count_frames \
             -show_entries stream=nb_read_frames -of csv=p=0 \
-            out/chunks/${{ matrix.chunk.id }}.mp4)
+            out/chunks/${{ matrix.chunk.id }}.mp4 | tr -dc '0-9')
           echo "chunk ${{ matrix.chunk.id }}: $got frames (expected ${{ matrix.chunk.count }})"
           [ "$got" = "${{ matrix.chunk.count }}" ]
 
@@ -270,7 +272,7 @@ jobs:
           total=0
           for f in $(ls chunks/*.mp4 | sort); do
             n=$(ffprobe -v error -select_streams v:0 -count_frames \
-              -show_entries stream=nb_read_frames -of csv=p=0 "$f")
+              -show_entries stream=nb_read_frames -of csv=p=0 "$f" | tr -dc '0-9')
             echo "$f: $n frames"
             total=$((total + n))
             echo "file '$f'" >> concat.txt
