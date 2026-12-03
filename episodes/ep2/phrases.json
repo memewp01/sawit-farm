@@ -1,0 +1,322 @@
+{
+ "duration": 81.86775,
+ "frames30": 2456,
+ "source": "silence-align (cost 2.19)",
+ "segments": [
+  [
+   0.0,
+   0.756916
+  ],
+  [
+   0.878685,
+   3.888322
+  ],
+  [
+   4.493401,
+   6.63542
+  ],
+  [
+   7.119728,
+   7.739048
+  ],
+  [
+   8.093878,
+   9.274966
+  ],
+  [
+   9.620454,
+   11.860045
+  ],
+  [
+   12.366576,
+   13.282109
+  ],
+  [
+   13.803878,
+   16.09127
+  ],
+  [
+   16.305533,
+   18.086077
+  ],
+  [
+   18.509955,
+   20.455986
+  ],
+  [
+   20.600612,
+   21.838707
+  ],
+  [
+   22.003129,
+   23.629093
+  ],
+  [
+   23.890113,
+   25.339116
+  ],
+  [
+   25.920726,
+   30.287007
+  ],
+  [
+   30.565465,
+   32.197075
+  ],
+  [
+   32.482313,
+   35.009932
+  ],
+  [
+   35.663152,
+   36.420249
+  ],
+  [
+   36.623583,
+   38.325714
+  ],
+  [
+   38.706485,
+   41.014376
+  ],
+  [
+   41.448367,
+   44.275011
+  ],
+  [
+   44.83195,
+   46.760726
+  ],
+  [
+   46.935283,
+   49.229365
+  ],
+  [
+   49.546054,
+   50.174989
+  ],
+  [
+   50.365079,
+   51.81483
+  ],
+  [
+   52.177143,
+   55.116508
+  ],
+  [
+   55.237823,
+   56.171451
+  ],
+  [
+   56.819365,
+   59.227959
+  ],
+  [
+   59.622381,
+   61.121746
+  ],
+  [
+   61.316644,
+   62.871633
+  ],
+  [
+   63.399002,
+   65.796417
+  ],
+  [
+   66.257664,
+   68.258095
+  ],
+  [
+   68.602585,
+   69.629025
+  ],
+  [
+   69.760726,
+   71.062517
+  ],
+  [
+   71.681293,
+   73.46619
+  ],
+  [
+   73.72458,
+   75.981542
+  ],
+  [
+   76.240635,
+   78.431927
+  ],
+  [
+   78.802834,
+   81.709025
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Kamu tau obat paling laris di Eropa selama ratusan tahun itu apa?",
+   "s": 0.0,
+   "e": 3.888
+  },
+  {
+   "text": "Mayat yang digiling jadi bubuk.",
+   "s": 4.493,
+   "e": 6.635
+  },
+  {
+   "text": "Serius,",
+   "s": 7.12,
+   "e": 7.739
+  },
+  {
+   "text": "namanya mummia,",
+   "s": 8.094,
+   "e": 9.275
+  },
+  {
+   "text": "dan aku dulu kerja di apotek yang jual itu.",
+   "s": 9.62,
+   "e": 11.86
+  },
+  {
+   "text": "Cara kerjanya begini,",
+   "s": 12.367,
+   "e": 13.282
+  },
+  {
+   "text": "mumi asli digali dari makam Mesir,",
+   "s": 13.804,
+   "e": 16.091
+  },
+  {
+   "text": "dikirim pakai kapal ke Eropa,",
+   "s": 16.306,
+   "e": 18.086
+  },
+  {
+   "text": "terus di apotek kami mayatnya ditumbuk sampai halus,",
+   "s": 18.51,
+   "e": 21.839
+  },
+  {
+   "text": "dicampur madu atau anggur,",
+   "s": 22.003,
+   "e": 23.629
+  },
+  {
+   "text": "dan diminumkan ke pasien.",
+   "s": 23.89,
+   "e": 25.339
+  },
+  {
+   "text": "Katanya bisa nyembuhin pendarahan, epilepsi, sampai patah tulang,",
+   "s": 25.921,
+   "e": 30.287
+  },
+  {
+   "text": "dan harganya mahal banget,",
+   "s": 30.565,
+   "e": 32.197
+  },
+  {
+   "text": "cuma bangsawan dan raja yang sanggup beli rutin.",
+   "s": 32.482,
+   "e": 35.01
+  },
+  {
+   "text": "Masalahnya,",
+   "s": 35.663,
+   "e": 36.42
+  },
+  {
+   "text": "permintaan nggak pernah berhenti,",
+   "s": 36.624,
+   "e": 38.326
+  },
+  {
+   "text": "sementara mumi asli makin susah dicari,",
+   "s": 38.706,
+   "e": 41.014
+  },
+  {
+   "text": "jadi para pedagang mulai bikin mumi palsu.",
+   "s": 41.448,
+   "e": 44.275
+  },
+  {
+   "text": "Mayat penjahat yang baru digantung,",
+   "s": 44.832,
+   "e": 46.761
+  },
+  {
+   "text": "atau orang miskin yang baru mati minggu lalu,",
+   "s": 46.935,
+   "e": 49.229
+  },
+  {
+   "text": "dijemur,",
+   "s": 49.546,
+   "e": 50.175
+  },
+  {
+   "text": "diisi rempah dan aspal,",
+   "s": 50.365,
+   "e": 51.815
+  },
+  {
+   "text": "terus dijual sebagai jenazah bangsawan Mesir berumur tiga ribu tahun.",
+   "s": 52.177,
+   "e": 56.171
+  },
+  {
+   "text": "Aku pernah ngegiling satu yang katanya firaun,",
+   "s": 56.819,
+   "e": 59.228
+  },
+  {
+   "text": "tapi dari baunya aku tau,",
+   "s": 59.622,
+   "e": 61.122
+  },
+  {
+   "text": "orang itu matinya belum lama.",
+   "s": 61.317,
+   "e": 62.872
+  },
+  {
+   "text": "Dan pasien-pasien kaya kami sembuh juga tuh,",
+   "s": 63.399,
+   "e": 65.796
+  },
+  {
+   "text": "mereka sembuh bukan karena obatnya,",
+   "s": 66.258,
+   "e": 68.258
+  },
+  {
+   "text": "tapi karena mereka percaya banget bakal sembuh.",
+   "s": 68.603,
+   "e": 71.063
+  },
+  {
+   "text": "Jadi selama lima ratus tahun,",
+   "s": 71.681,
+   "e": 73.466
+  },
+  {
+   "text": "orang Eropa minum mayat orang lain,",
+   "s": 73.725,
+   "e": 75.982
+  },
+  {
+   "text": "dan setengahnya bahkan bukan mayat kuno,",
+   "s": 76.241,
+   "e": 78.432
+  },
+  {
+   "text": "tapi tetangga mereka sendiri yang baru dikubur kemarin.",
+   "s": 78.803,
+   "e": 81.709
+  }
+ ]
+}
