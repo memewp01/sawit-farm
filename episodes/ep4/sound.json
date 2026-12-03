@@ -1,0 +1,227 @@
+{
+ "_plan": "LOCKED 2026-12-03: timing.json now follows Sunpeb's real VO (79.151s). Synth cues run through scripts/sound.mjs (shot-relative, auto-follow timing). fileCues re-anchored to locked word timings and overlaid onto mix.wav with ffmpeg: SFX bus gained to peak ~-3 dBFS, base mix ducked via sidechaincompress at each hit. See mix measurements in the finisher report.",
+ "amb": {
+  "1": "desk",
+  "10": "room",
+  "11": "wind",
+  "12": "pub",
+  "13": "room",
+  "14": "wind",
+  "15": "wind",
+  "2": "wind",
+  "3": "pub",
+  "4": "rain",
+  "5": "rain",
+  "6": "rain",
+  "7": "rain",
+  "8": "wind",
+  "9": "pub"
+ },
+ "bedDb": 16,
+ "bpm": 108,
+ "fileCues": [
+  {
+   "shot": 3,
+   "at": 4.91,
+   "abs": 11.93,
+   "file": "sfx/faahhh.mp3",
+   "level": "foreground (peak -3 dBFS, music duck -6 dB)",
+   "note": "FAHHH right after the 'sama-sama ijo' claim lands (locked timing: 'ijo' ends 11.98)"
+  },
+  {
+   "shot": 7,
+   "at": 4.57,
+   "abs": 29.69,
+   "file": "sfx/get-out.mp3",
+   "level": "foreground (peak -3 dBFS, music duck -6 dB)",
+   "note": "GET OUT right after the official blames the rain (locked timing: 'semangat' ends 29.74)"
+  },
+  {
+   "shot": 12,
+   "at": 7.69,
+   "abs": 62.97,
+   "file": "sfx/faahhh.mp3",
+   "level": "foreground (peak -3 dBFS, music duck -6 dB)",
+   "note": "FAHHH on the cooking-oil-scarcity irony (locked timing: 'gaban' ends 63.02)"
+  },
+  {
+   "shot": 13,
+   "at": 2.05,
+   "abs": 65.43,
+   "file": "sfx/faahhh.mp3",
+   "level": "foreground, optional layer under the stamp thud",
+   "note": "optional extra fahhh as the IZIN ink appears (aligned to synth thump at shot13+2.05)"
+  },
+  {
+   "shot": 15,
+   "at": 2.97,
+   "abs": 78.45,
+   "file": "sfx/faahhh.mp3",
+   "level": "foreground (peak -3 dBFS)",
+   "note": "optional closing fahhh under the punchline (locked timing: during 'pelampung' 78.36-78.86)"
+  }
+ ],
+ "key": "D",
+ "music": 0.16,
+ "sfx": [
+  {
+   "at": 0.0,
+   "shot": 2,
+   "type": "whoosh"
+  },
+  {
+   "at": 0.8,
+   "every": 0.18,
+   "gain": 1.2,
+   "jitter": 0.04,
+   "repeat": 8,
+   "shot": 2,
+   "type": "pop"
+  },
+  {
+   "at": 1.1,
+   "gain": 2.2,
+   "shot": 2,
+   "type": "boom"
+  },
+  {
+   "at": 0.0,
+   "shot": 3,
+   "type": "whoosh"
+  },
+  {
+   "at": 0.2,
+   "gain": 0.7,
+   "shot": 4,
+   "type": "boom"
+  },
+  {
+   "at": 1.0,
+   "gain": 1.4,
+   "shot": 5,
+   "type": "splash"
+  },
+  {
+   "at": 0.0,
+   "gain": 2.4,
+   "shot": 6,
+   "type": "boom"
+  },
+  {
+   "at": 0.15,
+   "gain": 1.8,
+   "shot": 6,
+   "type": "splash"
+  },
+  {
+   "at": 0.1,
+   "gain": 1.6,
+   "shot": 7,
+   "type": "scratch"
+  },
+  {
+   "at": 0.0,
+   "shot": 8,
+   "type": "whoosh"
+  },
+  {
+   "at": 1.2,
+   "gain": 1.1,
+   "shot": 8,
+   "type": "bruh"
+  },
+  {
+   "at": 2.15,
+   "gain": 2.2,
+   "shot": 9,
+   "type": "bruh"
+  },
+  {
+   "at": 2.65,
+   "gain": 1.6,
+   "shot": 9,
+   "type": "ding"
+  },
+  {
+   "at": 0.0,
+   "shot": 10,
+   "type": "whoosh"
+  },
+  {
+   "at": 6.6,
+   "every": 0.11,
+   "gain": 1.4,
+   "repeat": 7,
+   "shot": 10,
+   "type": "tick"
+  },
+  {
+   "at": 0.6,
+   "every": 0.55,
+   "gain": 1.0,
+   "repeat": 6,
+   "shot": 11,
+   "type": "pop"
+  },
+  {
+   "at": 3.9,
+   "gain": 1.4,
+   "shot": 11,
+   "type": "shimmer"
+  },
+  {
+   "at": 0.3,
+   "gain": 0.8,
+   "shot": 12,
+   "type": "chatter"
+  },
+  {
+   "at": 3.0,
+   "gain": 2.0,
+   "shot": 12,
+   "type": "scratch"
+  },
+  {
+   "at": 2.05,
+   "gain": 3.0,
+   "shot": 13,
+   "type": "thump"
+  },
+  {
+   "at": 2.05,
+   "gain": 1.6,
+   "shot": 13,
+   "type": "boom"
+  },
+  {
+   "at": 2.7,
+   "gain": 1.3,
+   "shot": 13,
+   "type": "buzz"
+  },
+  {
+   "at": 0.0,
+   "gain": 1.0,
+   "shot": 14,
+   "type": "boom"
+  },
+  {
+   "at": 0.3,
+   "gain": 1.2,
+   "shot": 14,
+   "type": "splash"
+  },
+  {
+   "at": 0.4,
+   "gain": 1.8,
+   "shot": 15,
+   "type": "boom"
+  },
+  {
+   "at": 2.6,
+   "gain": 1.0,
+   "shot": 15,
+   "type": "ding"
+  }
+ ]
+}

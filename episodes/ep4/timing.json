@@ -1,0 +1,1012 @@
+{
+ "voice": "andra-elevenlabs LOCKED to Sunpeb mp3 (79.151s, 44.1kHz mono); whisper word timings aligned to script 2026-12-03. total = 79.151 - 0.7 project tail, so totalFrames(30) = 2375 exactly and sound.mjs mix length = 79.151s = full VO. Last word ends 78.86s.",
+ "speed": 1,
+ "total": 78.451,
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.74,
+   "words": [
+    {
+     "w": "Gimana",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "w": "jadinya",
+     "start": 0.38,
+     "end": 0.88
+    },
+    {
+     "w": "kalo",
+     "start": 1.14,
+     "end": 1.34
+    },
+    {
+     "w": "semua",
+     "start": 1.34,
+     "end": 1.62
+    },
+    {
+     "w": "pohon",
+     "start": 1.62,
+     "end": 2.04
+    },
+    {
+     "w": "di",
+     "start": 2.04,
+     "end": 2.18
+    },
+    {
+     "w": "Bumi",
+     "start": 2.18,
+     "end": 2.54
+    },
+    {
+     "w": "diganti",
+     "start": 2.54,
+     "end": 2.84
+    },
+    {
+     "w": "sawit",
+     "start": 2.84,
+     "end": 3.3
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 3.74,
+   "end": 7.02,
+   "words": [
+    {
+     "w": "Dari",
+     "start": 3.74,
+     "end": 3.98
+    },
+    {
+     "w": "luar",
+     "start": 3.98,
+     "end": 4.2
+    },
+    {
+     "w": "angkasa",
+     "start": 4.2,
+     "end": 4.68
+    },
+    {
+     "w": "sih",
+     "start": 4.68,
+     "end": 5.02
+    },
+    {
+     "w": "Bumi",
+     "start": 5.3,
+     "end": 5.56
+    },
+    {
+     "w": "tetep",
+     "start": 5.56,
+     "end": 5.82
+    },
+    {
+     "w": "keliatan",
+     "start": 5.82,
+     "end": 6.12
+    },
+    {
+     "w": "ijo",
+     "start": 6.12,
+     "end": 6.62
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 7.02,
+   "end": 12.5,
+   "words": [
+    {
+     "w": "kata",
+     "start": 7.02,
+     "end": 7.24
+    },
+    {
+     "w": "pejabat",
+     "start": 7.24,
+     "end": 7.74
+    },
+    {
+     "w": "juga",
+     "start": 7.74,
+     "end": 7.98
+    },
+    {
+     "w": "aman",
+     "start": 7.98,
+     "end": 8.38
+    },
+    {
+     "w": "soalnya",
+     "start": 8.82,
+     "end": 9.26
+    },
+    {
+     "w": "sawit",
+     "start": 9.26,
+     "end": 9.86
+    },
+    {
+     "w": "kan",
+     "start": 9.86,
+     "end": 10.0
+    },
+    {
+     "w": "sama-sama",
+     "start": 10.0,
+     "end": 10.36
+    },
+    {
+     "w": "pohon",
+     "start": 10.36,
+     "end": 10.96
+    },
+    {
+     "w": "sama-sama",
+     "start": 11.16,
+     "end": 11.58
+    },
+    {
+     "w": "ijo",
+     "start": 11.58,
+     "end": 11.98
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 12.5,
+   "end": 16.4,
+   "words": [
+    {
+     "w": "Masalahnya",
+     "start": 12.5,
+     "end": 13.1
+    },
+    {
+     "w": "hujan",
+     "start": 13.46,
+     "end": 13.7
+    },
+    {
+     "w": "pertama",
+     "start": 13.7,
+     "end": 13.98
+    },
+    {
+     "w": "turun",
+     "start": 13.98,
+     "end": 14.62
+    },
+    {
+     "w": "airnya",
+     "start": 14.94,
+     "end": 15.3
+    },
+    {
+     "w": "nggak",
+     "start": 15.3,
+     "end": 15.46
+    },
+    {
+     "w": "ada",
+     "start": 15.46,
+     "end": 15.6
+    },
+    {
+     "w": "yang",
+     "start": 15.6,
+     "end": 15.74
+    },
+    {
+     "w": "nyerap",
+     "start": 15.74,
+     "end": 16.1
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 16.4,
+   "end": 23.42,
+   "words": [
+    {
+     "w": "Akar",
+     "start": 16.4,
+     "end": 16.68
+    },
+    {
+     "w": "sawit",
+     "start": 16.68,
+     "end": 16.98
+    },
+    {
+     "w": "itu",
+     "start": 16.98,
+     "end": 17.2
+    },
+    {
+     "w": "dangkal",
+     "start": 17.2,
+     "end": 17.88
+    },
+    {
+     "w": "beda",
+     "start": 18.12,
+     "end": 18.52
+    },
+    {
+     "w": "sama",
+     "start": 18.52,
+     "end": 18.7
+    },
+    {
+     "w": "akar",
+     "start": 18.7,
+     "end": 19.04
+    },
+    {
+     "w": "hutan",
+     "start": 19.04,
+     "end": 19.32
+    },
+    {
+     "w": "yang",
+     "start": 19.32,
+     "end": 19.5
+    },
+    {
+     "w": "dalem",
+     "start": 19.5,
+     "end": 20.04
+    },
+    {
+     "w": "banget",
+     "start": 20.04,
+     "end": 20.36
+    },
+    {
+     "w": "jadi",
+     "start": 20.66,
+     "end": 21.0
+    },
+    {
+     "w": "air",
+     "start": 21.26,
+     "end": 21.42
+    },
+    {
+     "w": "hujan",
+     "start": 21.42,
+     "end": 21.78
+    },
+    {
+     "w": "langsung",
+     "start": 21.78,
+     "end": 22.08
+    },
+    {
+     "w": "lari",
+     "start": 22.08,
+     "end": 22.46
+    },
+    {
+     "w": "ke",
+     "start": 22.46,
+     "end": 22.56
+    },
+    {
+     "w": "kampung",
+     "start": 22.56,
+     "end": 22.9
+    },
+    {
+     "w": "lo",
+     "start": 22.9,
+     "end": 23.1
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 23.42,
+   "end": 25.12,
+   "words": [
+    {
+     "w": "Banjir",
+     "start": 23.42,
+     "end": 24.12
+    },
+    {
+     "w": "di",
+     "start": 24.12,
+     "end": 24.24
+    },
+    {
+     "w": "mana-mana",
+     "start": 24.24,
+     "end": 24.64
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 25.12,
+   "end": 30.0,
+   "words": [
+    {
+     "w": "Terus",
+     "start": 25.12,
+     "end": 25.52
+    },
+    {
+     "w": "pejabatnya",
+     "start": 25.72,
+     "end": 26.1
+    },
+    {
+     "w": "bilang",
+     "start": 26.1,
+     "end": 26.26
+    },
+    {
+     "w": "apa",
+     "start": 26.26,
+     "end": 26.56
+    },
+    {
+     "w": "Katanya",
+     "start": 26.96,
+     "end": 27.42
+    },
+    {
+     "w": "ini",
+     "start": 27.84,
+     "end": 27.98
+    },
+    {
+     "w": "hujannya",
+     "start": 27.98,
+     "end": 28.38
+    },
+    {
+     "w": "aja",
+     "start": 28.38,
+     "end": 28.78
+    },
+    {
+     "w": "yang",
+     "start": 28.78,
+     "end": 28.96
+    },
+    {
+     "w": "terlalu",
+     "start": 28.96,
+     "end": 29.26
+    },
+    {
+     "w": "semangat",
+     "start": 29.26,
+     "end": 29.74
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 30.0,
+   "end": 32.18,
+   "words": [
+    {
+     "w": "Satwa",
+     "start": 30.0,
+     "end": 30.44
+    },
+    {
+     "w": "hutan",
+     "start": 30.44,
+     "end": 30.68
+    },
+    {
+     "w": "juga",
+     "start": 30.68,
+     "end": 30.94
+    },
+    {
+     "w": "kena",
+     "start": 30.94,
+     "end": 31.28
+    },
+    {
+     "w": "imbasnya",
+     "start": 31.28,
+     "end": 31.86
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 32.18,
+   "end": 37.96,
+   "words": [
+    {
+     "w": "Orangutan",
+     "start": 32.18,
+     "end": 32.76
+    },
+    {
+     "w": "kehilangan",
+     "start": 32.76,
+     "end": 33.18
+    },
+    {
+     "w": "rumah",
+     "start": 33.18,
+     "end": 33.56
+    },
+    {
+     "w": "terpaksa",
+     "start": 33.98,
+     "end": 34.46
+    },
+    {
+     "w": "pindah",
+     "start": 34.46,
+     "end": 34.74
+    },
+    {
+     "w": "ke",
+     "start": 34.74,
+     "end": 34.86
+    },
+    {
+     "w": "kota",
+     "start": 34.86,
+     "end": 35.26
+    },
+    {
+     "w": "ngontrak",
+     "start": 35.62,
+     "end": 36.04
+    },
+    {
+     "w": "sebagian",
+     "start": 36.38,
+     "end": 36.88
+    },
+    {
+     "w": "jadi",
+     "start": 36.88,
+     "end": 37.1
+    },
+    {
+     "w": "ojol",
+     "start": 37.1,
+     "end": 37.62
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 37.96,
+   "end": 48.22,
+   "words": [
+    {
+     "w": "Hutan",
+     "start": 37.96,
+     "end": 38.16
+    },
+    {
+     "w": "hujan",
+     "start": 38.16,
+     "end": 38.5
+    },
+    {
+     "w": "itu",
+     "start": 38.5,
+     "end": 38.86
+    },
+    {
+     "w": "nyimpen",
+     "start": 38.86,
+     "end": 39.24
+    },
+    {
+     "w": "karbon",
+     "start": 39.24,
+     "end": 39.74
+    },
+    {
+     "w": "empat",
+     "start": 39.74,
+     "end": 40.12
+    },
+    {
+     "w": "sampe",
+     "start": 40.12,
+     "end": 40.49
+    },
+    {
+     "w": "sepuluh",
+     "start": 40.49,
+     "end": 41.02
+    },
+    {
+     "w": "kali",
+     "start": 41.02,
+     "end": 41.4
+    },
+    {
+     "w": "lebih",
+     "start": 41.4,
+     "end": 41.62
+    },
+    {
+     "w": "banyak",
+     "start": 41.62,
+     "end": 42.02
+    },
+    {
+     "w": "dari",
+     "start": 42.02,
+     "end": 42.28
+    },
+    {
+     "w": "kebun",
+     "start": 42.28,
+     "end": 42.54
+    },
+    {
+     "w": "sawit",
+     "start": 42.54,
+     "end": 42.98
+    },
+    {
+     "w": "jadi",
+     "start": 43.2,
+     "end": 43.58
+    },
+    {
+     "w": "Bumi",
+     "start": 43.9,
+     "end": 44.02
+    },
+    {
+     "w": "makin",
+     "start": 44.02,
+     "end": 44.34
+    },
+    {
+     "w": "panas",
+     "start": 44.34,
+     "end": 44.84
+    },
+    {
+     "w": "AC",
+     "start": 45.14,
+     "end": 45.52
+    },
+    {
+     "w": "nyala",
+     "start": 45.52,
+     "end": 45.8
+    },
+    {
+     "w": "terus",
+     "start": 45.8,
+     "end": 46.12
+    },
+    {
+     "w": "token",
+     "start": 46.6,
+     "end": 46.8
+    },
+    {
+     "w": "listrik",
+     "start": 46.8,
+     "end": 47.22
+    },
+    {
+     "w": "jebol",
+     "start": 47.22,
+     "end": 47.8
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 48.22,
+   "end": 55.28,
+   "words": [
+    {
+     "w": "Enaknya",
+     "start": 48.22,
+     "end": 48.74
+    },
+    {
+     "w": "cuma",
+     "start": 48.74,
+     "end": 48.96
+    },
+    {
+     "w": "satu",
+     "start": 48.96,
+     "end": 49.42
+    },
+    {
+     "w": "minyak",
+     "start": 49.86,
+     "end": 50.12
+    },
+    {
+     "w": "goreng",
+     "start": 50.12,
+     "end": 50.54
+    },
+    {
+     "w": "melimpah",
+     "start": 50.54,
+     "end": 51.36
+    },
+    {
+     "w": "soalnya",
+     "start": 51.58,
+     "end": 52.06
+    },
+    {
+     "w": "Indonesia",
+     "start": 52.3,
+     "end": 52.66
+    },
+    {
+     "w": "emang",
+     "start": 52.66,
+     "end": 53.06
+    },
+    {
+     "w": "produsen",
+     "start": 53.06,
+     "end": 53.5
+    },
+    {
+     "w": "sawit",
+     "start": 53.5,
+     "end": 53.86
+    },
+    {
+     "w": "nomor",
+     "start": 53.86,
+     "end": 54.12
+    },
+    {
+     "w": "satu",
+     "start": 54.12,
+     "end": 54.42
+    },
+    {
+     "w": "di",
+     "start": 54.42,
+     "end": 54.64
+    },
+    {
+     "w": "dunia",
+     "start": 54.64,
+     "end": 55.02
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 55.28,
+   "end": 63.38,
+   "words": [
+    {
+     "w": "Tapi",
+     "start": 55.28,
+     "end": 55.5
+    },
+    {
+     "w": "anehnya",
+     "start": 55.5,
+     "end": 56.1
+    },
+    {
+     "w": "pas",
+     "start": 56.38,
+     "end": 56.46
+    },
+    {
+     "w": "minyak",
+     "start": 56.46,
+     "end": 56.76
+    },
+    {
+     "w": "goreng",
+     "start": 56.76,
+     "end": 57.06
+    },
+    {
+     "w": "beneran",
+     "start": 57.06,
+     "end": 57.46
+    },
+    {
+     "w": "langka",
+     "start": 57.46,
+     "end": 57.92
+    },
+    {
+     "w": "kita",
+     "start": 58.18,
+     "end": 58.38
+    },
+    {
+     "w": "tetep",
+     "start": 58.38,
+     "end": 58.74
+    },
+    {
+     "w": "aja",
+     "start": 58.74,
+     "end": 59.02
+    },
+    {
+     "w": "antre",
+     "start": 59.02,
+     "end": 59.5
+    },
+    {
+     "w": "dan",
+     "start": 59.5,
+     "end": 59.8
+    },
+    {
+     "w": "harganya",
+     "start": 59.8,
+     "end": 60.26
+    },
+    {
+     "w": "naik",
+     "start": 60.26,
+     "end": 60.68
+    },
+    {
+     "w": "padahal",
+     "start": 60.92,
+     "end": 61.46
+    },
+    {
+     "w": "kebunnya",
+     "start": 61.46,
+     "end": 61.94
+    },
+    {
+     "w": "segede-gede",
+     "start": 61.94,
+     "end": 62.54
+    },
+    {
+     "w": "gaban",
+     "start": 62.54,
+     "end": 63.02
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "start": 63.38,
+   "end": 68.7,
+   "words": [
+    {
+     "w": "Izinnya",
+     "start": 63.38,
+     "end": 63.78
+    },
+    {
+     "w": "juga",
+     "start": 63.78,
+     "end": 63.96
+    },
+    {
+     "w": "keluar",
+     "start": 63.96,
+     "end": 64.28
+    },
+    {
+     "w": "cepet",
+     "start": 64.28,
+     "end": 64.7
+    },
+    {
+     "w": "banget",
+     "start": 64.7,
+     "end": 65.06
+    },
+    {
+     "w": "kadang",
+     "start": 65.42,
+     "end": 65.86
+    },
+    {
+     "w": "pohonnya",
+     "start": 65.86,
+     "end": 66.24
+    },
+    {
+     "w": "belum",
+     "start": 66.24,
+     "end": 66.38
+    },
+    {
+     "w": "ditebang",
+     "start": 66.38,
+     "end": 66.94
+    },
+    {
+     "w": "izinnya",
+     "start": 67.14,
+     "end": 67.52
+    },
+    {
+     "w": "udah",
+     "start": 67.52,
+     "end": 67.64
+    },
+    {
+     "w": "jadi",
+     "start": 67.64,
+     "end": 67.88
+    },
+    {
+     "w": "duluan",
+     "start": 67.88,
+     "end": 68.32
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "start": 68.7,
+   "end": 75.48,
+   "words": [
+    {
+     "w": "Jadi",
+     "start": 68.7,
+     "end": 69.06
+    },
+    {
+     "w": "kalo",
+     "start": 69.3,
+     "end": 69.46
+    },
+    {
+     "w": "semua",
+     "start": 69.46,
+     "end": 69.74
+    },
+    {
+     "w": "pohon",
+     "start": 69.74,
+     "end": 70.18
+    },
+    {
+     "w": "diganti",
+     "start": 70.18,
+     "end": 70.5
+    },
+    {
+     "w": "sawit",
+     "start": 70.5,
+     "end": 71.04
+    },
+    {
+     "w": "yang",
+     "start": 71.26,
+     "end": 71.4
+    },
+    {
+     "w": "kenyang",
+     "start": 71.4,
+     "end": 71.82
+    },
+    {
+     "w": "cuma",
+     "start": 71.82,
+     "end": 72.08
+    },
+    {
+     "w": "segelintir",
+     "start": 72.08,
+     "end": 72.58
+    },
+    {
+     "w": "orang",
+     "start": 72.58,
+     "end": 72.92
+    },
+    {
+     "w": "yang",
+     "start": 73.26,
+     "end": 73.44
+    },
+    {
+     "w": "kebanjiran",
+     "start": 73.44,
+     "end": 74.14
+    },
+    {
+     "w": "kita",
+     "start": 74.44,
+     "end": 74.62
+    },
+    {
+     "w": "semua",
+     "start": 74.62,
+     "end": 75.02
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "start": 75.48,
+   "end": 78.86,
+   "words": [
+    {
+     "w": "Selamat",
+     "start": 75.48,
+     "end": 75.8
+    },
+    {
+     "w": "datang",
+     "start": 75.8,
+     "end": 76.28
+    },
+    {
+     "w": "di",
+     "start": 76.28,
+     "end": 76.42
+    },
+    {
+     "w": "planet",
+     "start": 76.42,
+     "end": 76.74
+    },
+    {
+     "w": "sawit",
+     "start": 76.74,
+     "end": 77.24
+    },
+    {
+     "w": "jangan",
+     "start": 77.48,
+     "end": 77.7
+    },
+    {
+     "w": "lupa",
+     "start": 77.7,
+     "end": 78.04
+    },
+    {
+     "w": "bawa",
+     "start": 78.04,
+     "end": 78.36
+    },
+    {
+     "w": "pelampung",
+     "start": 78.36,
+     "end": 78.86
+    }
+   ]
+  }
+ ]
+}
