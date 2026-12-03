@@ -6,6 +6,9 @@
 ./episodes/ep1/sound.json
 ./episodes/ep1/story.md
 ./episodes/ep1/timing.json
+./episodes/ep1long/shots.json
+./episodes/ep1long/sound.json
+./episodes/ep1long/timing.json
 ./episodes/ep2/phrases.json
 ./episodes/ep2/shots.json
 ./episodes/ep2/sound.json
