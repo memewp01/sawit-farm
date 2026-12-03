@@ -122,7 +122,7 @@ jobs:
 
           out = os.environ["GITHUB_OUTPUT"]
           with open(out, "a") as fh:
-              fh.write(f"matrix={json.dumps({'include': include})}\n")
+              fh.write(f"matrix={json.dumps(include)}\n")
               fh.write(f"comp_id={comp_id}\n")
               fh.write(f"episode={episode}\n")
               fh.write(f"total_frames={total_frames}\n")
