@@ -1,0 +1,294 @@
+name: Render ep4 Sawit (farm)
+
+# One GitHub-hosted runner per chunk (12 chunks, all in parallel on a free
+# account's 20-job concurrency). Each job renders its frame range of the
+# episode composition MUTED (the composition embeds its own <Audio>; the
+# audio is muxed once, centrally, by the assemble job) and uploads the mp4
+# as an artifact. The assemble job then downloads all chunks, verifies the
+# total frame count, concatenates, muxes the episode mix, and uploads the
+# final mp4.
+#
+# Pattern adapted from the proven kipasin-sate / molase farms, with three
+# animated-shorts adaptations:
+#   1. The ep4 composition id is "Short4" (plain "Short" is ep1 in
+#      src/Root.tsx) — see COMP_ID below.
+#   2. Chunks render --muted (ep2's local render-chunks.sh did the same):
+#      src/ep4/Episode.tsx embeds <Audio src={ep4/mix.wav}>, so an unmuted
+#      chunk would bake in a sliced copy of the mix.
+#   3. Chunk ranges are computed by the `plan` job from TOTAL_FRAMES, so
+#      re-timing the episode only means changing one number.
+#
+# Fired manually: Actions -> "Render ep4 Sawit (farm)" -> Run workflow.
+# A push to main that touches the synced project files also fires it;
+# on a push the workflow_dispatch inputs are empty and the defaults in
+# the plan job apply.
+
+on:
+  workflow_dispatch:
+    inputs:
+      comp_id:
+        description: "Remotion composition id (ep4 = Short4; plain Short is ep1)"
+        required: false
+        default: "Short4"
+      episode:
+        description: "Episode folder name under episodes/ and public/"
+        required: false
+        default: "ep4"
+      total_frames:
+        description: "Total frames of the composition at 30 fps (2375 = 79.15 s VO + tail; re-check after the final timing lock)"
+        required: false
+        default: "2375"
+      chunks:
+        description: "Number of parallel chunk jobs"
+        required: false
+        default: "12"
+      audio_file:
+        description: "Mixed episode audio inside public/, muxed by the assemble job"
+        required: false
+        default: "public/ep4/mix.wav"
+      render_scale:
+        description: "1 = native 1080x1920. Lower (e.g. 0.6666667) only as a timeout escape hatch; the final then comes out at that scale."
+        required: false
+        default: "1"
+      crf:
+        description: "H.264 CRF (the project's own render command uses 18)"
+        required: false
+        default: "18"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "episodes/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "remotion.config.ts"
+      - "scripts/**"
+      - ".github/workflows/render.yml"
+
+jobs:
+  plan:
+    name: Plan chunks
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      comp_id: ${{ steps.plan.outputs.comp_id }}
+      episode: ${{ steps.plan.outputs.episode }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      audio_file: ${{ steps.plan.outputs.audio_file }}
+      render_scale: ${{ steps.plan.outputs.render_scale }}
+      crf: ${{ steps.plan.outputs.crf }}
+    steps:
+      - name: Compute chunk ranges
+        id: plan
+        env:
+          IN_COMP_ID: ${{ inputs.comp_id }}
+          IN_EPISODE: ${{ inputs.episode }}
+          IN_TOTAL_FRAMES: ${{ inputs.total_frames }}
+          IN_CHUNKS: ${{ inputs.chunks }}
+          IN_AUDIO_FILE: ${{ inputs.audio_file }}
+          IN_RENDER_SCALE: ${{ inputs.render_scale }}
+          IN_CRF: ${{ inputs.crf }}
+        run: |
+          python3 - << 'PY'
+          import json, os
+
+          def pick(name, default):
+              v = os.environ.get(name, "").strip()
+              return v if v else default
+
+          comp_id      = pick("IN_COMP_ID", "Short4")
+          episode      = pick("IN_EPISODE", "ep4")
+          total_frames = int(pick("IN_TOTAL_FRAMES", "2375"))
+          n_chunks     = int(pick("IN_CHUNKS", "12"))
+          audio_file   = pick("IN_AUDIO_FILE", "public/ep4/mix.wav")
+          render_scale = pick("IN_RENDER_SCALE", "1")
+          crf          = pick("IN_CRF", "18")
+
+          # Contiguous ranges, no gaps/overlaps: the first `rem` chunks get
+          # one extra frame. 2375 frames / 12 -> 11 x 198 + 1 x 197.
+          base, rem = divmod(total_frames, n_chunks)
+          include, start = [], 0
+          for i in range(n_chunks):
+              count = base + (1 if i < rem else 0)
+              end = start + count - 1
+              include.append({
+                  "id": f"c{i + 1:02d}",
+                  "frames": f"{start}-{end}",
+                  "count": count,
+              })
+              start = end + 1
+          assert start == total_frames, (start, total_frames)
+
+          out = os.environ["GITHUB_OUTPUT"]
+          with open(out, "a") as fh:
+              fh.write(f"matrix={json.dumps({'include': include})}\n")
+              fh.write(f"comp_id={comp_id}\n")
+              fh.write(f"episode={episode}\n")
+              fh.write(f"total_frames={total_frames}\n")
+              fh.write(f"audio_file={audio_file}\n")
+              fh.write(f"render_scale={render_scale}\n")
+              fh.write(f"crf={crf}\n")
+          print(json.dumps(include, indent=1))
+          PY
+
+  render:
+    name: Render ${{ matrix.chunk.id }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install system libraries for Chrome Headless Shell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 \
+            libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 \
+            libcairo2 libatspi2.0-0t64 unzip \
+          || sudo apt-get install -y \
+            libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 \
+            libcairo2 libatspi2.0-0 unzip
+
+      - name: Download the pinned browser (Chrome for Testing 153.0.8010.12)
+        # Identical build to the Playwright headless shell proven on the
+        # local VM: software WebGL via SwiftShader/swangle works with it.
+        # (The animated-shorts remotion.config.ts pins a local path that
+        # does not exist here; the farm config guards that pin with
+        # existsSync and this explicit flag wins anyway.)
+        run: |
+          curl -fsSL -o /tmp/chrome-headless-shell.zip \
+            "https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.12/linux64/chrome-headless-shell-linux64.zip"
+          mkdir -p .ci-chrome
+          unzip -q /tmp/chrome-headless-shell.zip -d .ci-chrome
+          .ci-chrome/chrome-headless-shell-linux64/chrome-headless-shell --version
+
+      - name: Install dependencies
+        # kokoro-js pulls onnxruntime-node; skip its CUDA download, the
+        # farm never runs the voice script.
+        run: npm ci --no-audit --no-fund --onnxruntime-node-install-cuda=skip || npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+
+      - name: Decode binary assets and verify checksums
+        run: bash scripts/decode-assets.sh
+
+      - name: Render chunk ${{ matrix.chunk.id }} (frames ${{ matrix.chunk.frames }})
+        env:
+          COMP_ID: ${{ needs.plan.outputs.comp_id }}
+          RENDER_SCALE: ${{ needs.plan.outputs.render_scale }}
+          CRF: ${{ needs.plan.outputs.crf }}
+        run: |
+          mkdir -p out/chunks
+          SCALE_FLAG=""
+          if [ "$RENDER_SCALE" != "1" ]; then SCALE_FLAG="--scale=$RENDER_SCALE"; fi
+          # --muted is deliberate: the composition embeds the episode mix
+          # via <Audio>; chunks are picture-only and the assemble job muxes
+          # the mix once. No --width/--height: the composition itself is
+          # 1080x1920 (useVideoConfig), scale defaults to native.
+          npx remotion render src/index.ts "$COMP_ID" \
+            out/chunks/${{ matrix.chunk.id }}.mp4 \
+            --frames=${{ matrix.chunk.frames }} \
+            --codec=h264 --crf="$CRF" \
+            --muted \
+            $SCALE_FLAG \
+            --browser-executable="$GITHUB_WORKSPACE/.ci-chrome/chrome-headless-shell-linux64/chrome-headless-shell"
+          # Frame-count proof for this chunk before it leaves the runner.
+          got=$(ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=nb_read_frames -of csv=p=0 \
+            out/chunks/${{ matrix.chunk.id }}.mp4)
+          echo "chunk ${{ matrix.chunk.id }}: $got frames (expected ${{ matrix.chunk.count }})"
+          [ "$got" = "${{ matrix.chunk.count }}" ]
+
+      - name: Upload rendered chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.id }}
+          path: out/chunks/${{ matrix.chunk.id }}.mp4
+          retention-days: 7
+          if-no-files-found: error
+
+  assemble:
+    name: Assemble final
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the project (for the episode audio)
+        uses: actions/checkout@v4
+
+      - name: Decode binary assets and verify checksums
+        run: bash scripts/decode-assets.sh
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Concatenate chunks and mux the episode mix
+        env:
+          TOTAL_FRAMES: ${{ needs.plan.outputs.total_frames }}
+          AUDIO_FILE: ${{ needs.plan.outputs.audio_file }}
+          EPISODE: ${{ needs.plan.outputs.episode }}
+          CRF: ${{ needs.plan.outputs.crf }}
+        run: |
+          set -euo pipefail
+          ls -1 chunks/
+          [ -f "$AUDIO_FILE" ] || { echo "audio file $AUDIO_FILE missing from the checkout — was it synced (as .b64) before firing?" >&2; exit 1; }
+
+          # Ordered concat list (c01..cNN sort correctly as names).
+          : > concat.txt
+          total=0
+          for f in $(ls chunks/*.mp4 | sort); do
+            n=$(ffprobe -v error -select_streams v:0 -count_frames \
+              -show_entries stream=nb_read_frames -of csv=p=0 "$f")
+            echo "$f: $n frames"
+            total=$((total + n))
+            echo "file '$f'" >> concat.txt
+          done
+          echo "total frames: $total (expected $TOTAL_FRAMES)"
+          [ "$total" = "$TOTAL_FRAMES" ] || { echo "frame count mismatch — a chunk is missing or short" >&2; exit 1; }
+
+          mkdir -p out
+          FINAL="out/sawit-${EPISODE}-final.mp4"
+          # One encode pass: concat + setpts re-stamp (kills per-chunk
+          # timestamp drift at the seams, same trick as the local farm
+          # assembly) + the episode mix as AAC. Picture is native
+          # 1080x1920 as rendered; no upscale needed.
+          ffmpeg -y -v error -stats \
+            -f concat -safe 0 -i concat.txt \
+            -i "$AUDIO_FILE" \
+            -map 0:v:0 -map 1:a:0 \
+            -vf "setpts=N/(30*TB)" \
+            -c:v libx264 -crf "$CRF" -pix_fmt yuv420p \
+            -c:a aac -b:a 192k \
+            -movflags +faststart \
+            "$FINAL"
+          ffprobe -v error -show_entries format=duration \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 "$FINAL"
+          echo "final: $FINAL"
+
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
+        with:
+          name: sawit-ep4-final
+          path: out/sawit-${{ needs.plan.outputs.episode }}-final.mp4
+          retention-days: 14
+          if-no-files-found: error
