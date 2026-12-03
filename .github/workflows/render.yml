@@ -179,6 +179,14 @@ jobs:
           unzip -q /tmp/chrome-headless-shell.zip -d .ci-chrome
           .ci-chrome/chrome-headless-shell-linux64/chrome-headless-shell --version
 
+      - name: Install ffmpeg (ffprobe for the frame-count checks)
+        # GitHub's ubuntu image ships WITHOUT ffmpeg/ffprobe: run #31
+        # rendered every chunk fully, then all 12 jobs died with exit 127
+        # at the post-render ffprobe check. Install it explicitly.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Install dependencies
         # kokoro-js pulls onnxruntime-node; skip its CUDA download, the
         # farm never runs the voice script.
@@ -233,6 +241,11 @@ jobs:
 
       - name: Decode binary assets and verify checksums
         run: bash scripts/decode-assets.sh
+
+      - name: Install ffmpeg (concat + mux + ffprobe checks)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
 
       - name: Download all chunks
         uses: actions/download-artifact@v4
